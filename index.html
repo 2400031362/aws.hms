@@ -686,6 +686,7 @@ Spring Boot · Spring Cloud Gateway · Eureka · MySQL
 
 <div class="toast" id="toast"></div>
 
+
 <script>
 let count = 0;
 let logs = [];
@@ -693,6 +694,49 @@ let lastActivity = "No activity recorded yet.";
 let isProcessing = false;
 let progressTimer = null;
 let toastTimer = null;
+
+const STORAGE_KEY = "starlight_dashboard_session";
+
+// Restore previously saved session data
+function loadSession() {
+  try {
+    const savedData = sessionStorage.getItem(STORAGE_KEY);
+
+    if (savedData) {
+      const data = JSON.parse(savedData);
+
+      count = Number.isInteger(data.count) ? data.count : 0;
+      logs = Array.isArray(data.logs) ? data.logs : [];
+      lastActivity = typeof data.lastActivity === "string"
+        ? data.lastActivity
+        : "No activity recorded yet.";
+    }
+  } catch (error) {
+    console.error("Session restoration failed:", error);
+    count = 0;
+    logs = [];
+    lastActivity = "No activity recorded yet.";
+  }
+}
+
+// Save current dashboard data into Session Storage
+function saveSession() {
+  try {
+    const sessionData = {
+      count: count,
+      logs: logs,
+      lastActivity: lastActivity
+    };
+
+    sessionStorage.setItem(
+      STORAGE_KEY,
+      JSON.stringify(sessionData)
+    );
+  } catch (error) {
+    console.error("Session storage failed:", error);
+    showToast("Unable to save session data.", true);
+  }
+}
 
 function updateDashboard() {
   document.getElementById("requestCount").textContent = count;
@@ -709,6 +753,9 @@ function updateDashboard() {
   });
 
   log.scrollTop = log.scrollHeight;
+
+  // Automatically save every dashboard update
+  saveSession();
 }
 
 function showToast(message, isError = false) {
@@ -806,9 +853,10 @@ function recordActivity(message) {
         logs = logs.slice(-100);
       }
 
+      // Update UI and save to Session Storage
       updateDashboard();
 
-      showToast("Activity completed successfully!");
+      showToast("Activity saved successfully!");
 
       setProcessing(false, "Operation completed successfully.");
 
@@ -826,6 +874,9 @@ function clearActivities() {
   logs = [];
   lastActivity = "No activity recorded yet.";
 
+  // Remove stored session data
+  sessionStorage.removeItem(STORAGE_KEY);
+
   updateDashboard();
 
   document.getElementById("processingStatus").textContent =
@@ -834,8 +885,7 @@ function clearActivities() {
   showToast("Activity records cleared successfully.");
 }
 
+// Restore session data when dashboard loads
+loadSession();
 updateDashboard();
 </script>
-
-</body>
-</html>
