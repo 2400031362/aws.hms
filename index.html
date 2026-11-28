@@ -1,0 +1,597 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>STARLIGHT | Hospitality Management System</title>
+
+<style>
+:root {
+  --bg:#0b1020;
+  --panel:#121a2e;
+  --panel2:#17223a;
+  --line:#263653;
+  --text:#edf3ff;
+  --muted:#9eacc5;
+  --blue:#69a8ff;
+  --green:#48d6a0;
+  --orange:#ffb45e;
+  --red:#ff7777;
+}
+
+* { box-sizing:border-box; }
+
+body {
+  margin:0;
+  background:radial-gradient(circle at 80% 0%,#1a2a4b,transparent 32%),var(--bg);
+  color:var(--text);
+  font:15px/1.5 Segoe UI,Arial,sans-serif;
+}
+
+.wrap { max-width:1180px;margin:auto;padding:30px 22px 55px; }
+
+.top {
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  gap:20px;
+  margin-bottom:28px;
+}
+
+.brand { display:flex;gap:13px;align-items:center; }
+
+.logo {
+  width:43px;height:43px;border-radius:13px;
+  background:linear-gradient(135deg,#6daeff,#9b80ff);
+  display:grid;place-items:center;
+  font-weight:900;color:#091326;font-size:21px;
+}
+
+.eyebrow { color:var(--blue);font-size:11px;font-weight:800;letter-spacing:2px; }
+h1 { font-size:21px;margin:0; }
+h2 { font-size:17px;margin:0 0 16px; }
+
+.tag {
+  border:1px solid #245a49;
+  color:var(--green);
+  background:#12372f;
+  padding:7px 12px;
+  border-radius:30px;
+  font-size:12px;
+  font-weight:700;
+}
+
+.hero,.panel,.stat {
+  border:1px solid var(--line);
+  border-radius:15px;
+  background:var(--panel);
+  padding:18px;
+}
+
+.hero {
+  background:linear-gradient(115deg,#172541,#111a2d);
+  padding:25px;
+  margin-bottom:22px;
+}
+
+.hero h2 { font-size:25px;margin:0 0 7px; }
+.hero p { color:var(--muted);margin:0; }
+
+.stats {
+  display:grid;
+  grid-template-columns:repeat(4,1fr);
+  gap:13px;
+  margin:18px 0 24px;
+}
+
+.stat small { color:var(--muted); }
+.stat strong { display:block;font-size:25px;margin-top:5px; }
+
+.green { color:var(--green); }
+.blue { color:var(--blue); }
+.orange { color:var(--orange); }
+
+.grid {
+  display:grid;
+  grid-template-columns:1.15fr .85fr;
+  gap:16px;
+  margin-bottom:16px;
+}
+
+.architecture {
+  display:flex;
+  flex-direction:column;
+  align-items:center;
+  gap:10px;
+}
+
+.node {
+  border:1px solid #395174;
+  background:var(--panel2);
+  border-radius:11px;
+  padding:12px 16px;
+  text-align:center;
+  width:min(100%,410px);
+}
+
+.node b { display:block; }
+.node small { color:var(--muted); }
+
+.arrow { color:#7895bc;font-size:20px; }
+
+.services {
+  display:grid;
+  grid-template-columns:repeat(3,1fr);
+  gap:9px;
+  width:100%;
+}
+
+.service {
+  border:1px solid var(--line);
+  background:#101a2d;
+  border-radius:10px;
+  padding:12px 8px;
+  text-align:center;
+}
+
+.service b { font-size:12px;display:block; }
+.service small { font-size:11px;color:var(--muted); }
+
+.pill {
+  display:inline-block;
+  border-radius:20px;
+  padding:2px 7px;
+  font-size:10px;
+  background:#12372f;
+  color:var(--green);
+  margin-top:6px;
+}
+
+.rows { display:grid;gap:10px; }
+
+.rowitem,.instance {
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  gap:10px;
+  padding:11px 12px;
+  border-radius:10px;
+  background:#0f182a;
+  border:1px solid var(--line);
+}
+
+.rowitem small,.instance small {
+  display:block;
+  color:var(--muted);
+}
+
+.status { font-size:11px;color:var(--green);font-weight:800; }
+
+.controls { display:flex;gap:9px;flex-wrap:wrap;margin-top:13px; }
+
+.btn {
+  background:#397fe0;
+  color:white;
+  border:0;
+  padding:10px 15px;
+  border-radius:9px;
+  font-weight:700;
+  cursor:pointer;
+}
+
+.btn:hover { background:#5595f2; }
+
+.btn.secondary { background:#263653;color:#dbe8ff; }
+
+.log {
+  background:#080e1b;
+  border:1px solid var(--line);
+  border-radius:10px;
+  padding:12px;
+  height:190px;
+  overflow:auto;
+  color:#a8c5e9;
+  font:12px/1.7 Consolas,monospace;
+}
+
+.note {
+  padding:12px 14px;
+  border-left:3px solid var(--orange);
+  background:#2a2117;
+  color:#e9d1ae;
+  border-radius:7px;
+  font-size:12px;
+  margin-top:13px;
+}
+
+.foot {
+  color:var(--muted);
+  font-size:12px;
+  text-align:center;
+  margin-top:24px;
+}
+
+@media(max-width:800px) {
+  .grid { grid-template-columns:1fr; }
+  .stats { grid-template-columns:repeat(2,1fr); }
+}
+
+@media(max-width:480px) {
+  .top { align-items:flex-start;flex-direction:column; }
+  .services { grid-template-columns:repeat(2,1fr); }
+}
+</style>
+</head>
+
+<body>
+<main class="wrap">
+
+<header class="top">
+  <div class="brand">
+    <div class="logo">S</div>
+    <div>
+      <div class="eyebrow">MICROSERVICES ARCHITECTURE</div>
+      <h1>STARLIGHT · Room Booking</h1>
+    </div>
+  </div>
+  <span class="tag">HOSPITALITY MANAGEMENT SYSTEM</span>
+</header>
+
+<section class="hero">
+  <div class="eyebrow">SYSTEM OVERVIEW</div>
+  <h2>Hospitality Management Dashboard</h2>
+  <p>
+    Centralized overview of the Spring Boot microservices architecture,
+    service discovery, API gateway, property management, reservations,
+    payments and notifications.
+  </p>
+</section>
+
+<section class="stats">
+  <div class="stat">
+    <small>Microservices</small>
+    <strong>5</strong>
+  </div>
+
+  <div class="stat">
+    <small>Discovery Server</small>
+    <strong class="green">8761</strong>
+  </div>
+
+  <div class="stat">
+    <small>API Gateway</small>
+    <strong class="blue">8090</strong>
+  </div>
+
+  <div class="stat">
+    <small>Session Activities</small>
+    <strong class="orange" id="requestCount">0</strong>
+  </div>
+</section>
+
+<div class="grid">
+
+<section class="panel">
+<h2>Application Architecture</h2>
+
+<div class="architecture">
+
+  <div class="node">
+    <b>Client / Web Application</b>
+    <small>HTTP Requests · Browser</small>
+  </div>
+
+  <div class="arrow">↓</div>
+
+  <div class="node">
+    <b>API Gateway</b>
+    <small>Request Routing · Port 8090</small>
+    <span class="pill">GATEWAY</span>
+  </div>
+
+  <div class="arrow">↓</div>
+
+  <div class="node">
+    <b>Eureka Discovery Server</b>
+    <small>Service Registration · Port 8761</small>
+    <span class="pill">SERVICE DISCOVERY</span>
+  </div>
+
+  <div class="arrow">↓</div>
+
+  <div class="services">
+
+    <div class="service">
+      <b>User Service</b>
+      <small>Port 8083</small>
+      <span class="pill">USERS</span>
+    </div>
+
+    <div class="service">
+      <b>Property Service</b>
+      <small>Port 8082</small>
+      <span class="pill">PROPERTIES</span>
+    </div>
+
+    <div class="service">
+      <b>Reservation Service</b>
+      <small>Port 8084</small>
+      <span class="pill">BOOKINGS</span>
+    </div>
+
+    <div class="service">
+      <b>Payment Service</b>
+      <small>Port 8085</small>
+      <span class="pill">PAYMENTS</span>
+    </div>
+
+    <div class="service">
+      <b>Notification Service</b>
+      <small>Port 8086</small>
+      <span class="pill">ALERTS</span>
+    </div>
+
+  </div>
+
+  <div class="arrow">↓</div>
+
+  <div class="node">
+    <b>MySQL Database Layer</b>
+    <small>Persistent Storage · Service Databases</small>
+  </div>
+
+</div>
+
+<div class="note">
+  Each microservice manages its own application responsibilities and
+  database configuration. The architecture displays configured services,
+  not verified live health status.
+</div>
+
+</section>
+
+<section class="panel">
+<h2>Service Overview</h2>
+
+<div class="rows">
+
+  <div class="rowitem">
+    <div><b>Discovery Server</b><small>Registry · :8761</small></div>
+    <span class="status">EUREKA</span>
+  </div>
+
+  <div class="rowitem">
+    <div><b>API Gateway</b><small>Gateway · :8090</small></div>
+    <span class="status">GATEWAY</span>
+  </div>
+
+  <div class="rowitem">
+    <div><b>User Service</b><small>Users · :8083</small></div>
+    <span class="status">SERVICE</span>
+  </div>
+
+  <div class="rowitem">
+    <div><b>Property Service</b><small>Properties · :8082</small></div>
+    <span class="status">SERVICE</span>
+  </div>
+
+  <div class="rowitem">
+    <div><b>Reservation Service</b><small>Reservations · :8084</small></div>
+    <span class="status">SERVICE</span>
+  </div>
+
+  <div class="rowitem">
+    <div><b>Payment Service</b><small>Payments · :8085</small></div>
+    <span class="status">SERVICE</span>
+  </div>
+
+  <div class="rowitem">
+    <div><b>Notification Service</b><small>Notifications · :8086</small></div>
+    <span class="status">SERVICE</span>
+  </div>
+
+</div>
+</section>
+</div>
+
+<div class="grid">
+
+<section class="panel">
+<h2>Application Activity Tracker</h2>
+
+<p style="color:var(--muted)">
+Record and maintain application activities during the current browser session.
+Activity count and history are stored using sessionStorage.
+</p>
+
+<div class="instance">
+  <div>
+    <b>Property Management</b>
+    <small>Property Service · Port 8082</small>
+  </div>
+  <span class="status">TRACKING</span>
+</div>
+
+<div class="instance">
+  <div>
+    <b>Reservation Management</b>
+    <small>Reservation Service · Port 8084</small>
+  </div>
+  <span class="status">TRACKING</span>
+</div>
+
+<div class="controls">
+  <button class="btn" onclick="recordActivity('Property management activity recorded')">
+    Record Property Activity
+  </button>
+
+  <button class="btn" onclick="recordActivity('Reservation management activity recorded')">
+    Record Reservation Activity
+  </button>
+
+  <button class="btn secondary" onclick="recordActivity('Payment management activity recorded')">
+    Record Payment Activity
+  </button>
+</div>
+
+<p id="lastRoute" style="color:var(--muted);font-size:12px">
+  No activity recorded yet.
+</p>
+
+</section>
+
+<section class="panel">
+<h2>Infrastructure Components</h2>
+
+<div class="rows">
+
+  <div class="rowitem">
+    <div><b>Application Layer</b><small>Spring Boot microservices</small></div>
+    <span class="blue">JAVA</span>
+  </div>
+
+  <div class="rowitem">
+    <div><b>Service Discovery</b><small>Eureka Server</small></div>
+    <span class="blue">EUREKA</span>
+  </div>
+
+  <div class="rowitem">
+    <div><b>API Routing</b><small>Spring Cloud Gateway</small></div>
+    <span class="blue">GATEWAY</span>
+  </div>
+
+  <div class="rowitem">
+    <div><b>Database Layer</b><small>MySQL persistent storage</small></div>
+    <span class="blue">MYSQL</span>
+  </div>
+
+  <div class="rowitem">
+    <div><b>Client State</b><small>Browser sessionStorage</small></div>
+    <span class="blue">SESSION</span>
+  </div>
+
+</div>
+
+<div class="note">
+  Session activity is stored in the current browser tab.
+  It is cleared when the session is reset or the tab's session ends.
+</div>
+
+</section>
+</div>
+
+<section class="panel">
+<h2>Activity Log</h2>
+
+<div class="log" id="log"></div>
+
+<div class="controls">
+  <button class="btn secondary" onclick="clearSession()">
+    Clear Session
+  </button>
+</div>
+</section>
+
+<div class="foot">
+STARLIGHT · Microservices-Based Room Booking Management System<br>
+Spring Boot · Spring Cloud Gateway · Eureka · MySQL
+</div>
+
+</main>
+
+<script>
+const STORAGE_KEYS = {
+  count: "starlight_activity_count",
+  logs: "starlight_activity_logs",
+  last: "starlight_last_activity"
+};
+
+let count = 0;
+let logs = [];
+let lastActivity = "No activity recorded yet.";
+
+function saveSession() {
+  sessionStorage.setItem(STORAGE_KEYS.count, String(count));
+  sessionStorage.setItem(STORAGE_KEYS.logs, JSON.stringify(logs));
+  sessionStorage.setItem(STORAGE_KEYS.last, lastActivity);
+}
+
+function loadSession() {
+  count = Number(sessionStorage.getItem(STORAGE_KEYS.count)) || 0;
+
+  try {
+    logs = JSON.parse(sessionStorage.getItem(STORAGE_KEYS.logs)) || [];
+    if (!Array.isArray(logs)) logs = [];
+  } catch (error) {
+    logs = [];
+  }
+
+  lastActivity =
+    sessionStorage.getItem(STORAGE_KEYS.last) ||
+    "No activity recorded yet.";
+
+  updateDashboard();
+}
+
+function updateDashboard() {
+  document.getElementById("requestCount").textContent = count;
+  document.getElementById("lastRoute").textContent = lastActivity;
+
+  const log = document.getElementById("log");
+  log.replaceChildren();
+
+  logs.forEach(entry => {
+    const line = document.createElement("div");
+    line.textContent = "[" + entry.time + "] " + entry.message;
+    log.appendChild(line);
+  });
+
+  log.scrollTop = log.scrollHeight;
+}
+
+function recordActivity(message) {
+  count++;
+
+  const now = new Date();
+  const time = now.toLocaleTimeString();
+
+  lastActivity = message;
+
+  logs.push({
+    time: time,
+    message: message
+  });
+
+  // Keep the most recent 100 entries.
+  if (logs.length > 100) {
+    logs = logs.slice(-100);
+  }
+
+  saveSession();
+  updateDashboard();
+}
+
+function clearSession() {
+  const confirmed = confirm(
+    "Are you sure you want to clear the current session activity?"
+  );
+
+  if (!confirmed) return;
+
+  sessionStorage.removeItem(STORAGE_KEYS.count);
+  sessionStorage.removeItem(STORAGE_KEYS.logs);
+  sessionStorage.removeItem(STORAGE_KEYS.last);
+
+  count = 0;
+  logs = [];
+  lastActivity = "No activity recorded yet.";
+
+  updateDashboard();
+}
+
+loadSession();
+</script>
+
+</body>
+</html>
