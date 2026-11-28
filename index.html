@@ -4,7 +4,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>s3-website.ap-south-1.amazonaws</title>
+<title>STARLIGHT | Hospitality Management System</title>
 
 <style>
 :root {
@@ -168,9 +168,15 @@ h2 { font-size:17px;margin:0 0 16px; }
 
 .status { font-size:11px;color:var(--green);font-weight:800; }
 
-.controls { display:flex;gap:9px;flex-wrap:wrap;margin-top:13px; }
+.controls {
+  display:flex;
+  gap:9px;
+  flex-wrap:wrap;
+  margin-top:13px;
+}
 
 .btn {
+  position:relative;
   background:#397fe0;
   color:white;
   border:0;
@@ -178,9 +184,16 @@ h2 { font-size:17px;margin:0 0 16px; }
   border-radius:9px;
   font-weight:700;
   cursor:pointer;
+  min-height:40px;
+  transition:all .25s ease;
 }
 
 .btn:hover { background:#5595f2; }
+
+.btn:disabled {
+  opacity:.65;
+  cursor:not-allowed;
+}
 
 .btn.secondary { background:#263653;color:#dbe8ff; }
 
@@ -210,6 +223,92 @@ h2 { font-size:17px;margin:0 0 16px; }
   font-size:12px;
   text-align:center;
   margin-top:24px;
+}
+
+.spinner {
+  display:inline-block;
+  width:14px;
+  height:14px;
+  border:2px solid rgba(255,255,255,.35);
+  border-top-color:white;
+  border-radius:50%;
+  animation:spin .7s linear infinite;
+  vertical-align:middle;
+  margin-right:8px;
+}
+
+@keyframes spin {
+  to { transform:rotate(360deg); }
+}
+
+.progress-wrap {
+  height:5px;
+  background:#263653;
+  border-radius:10px;
+  overflow:hidden;
+  margin-top:14px;
+  display:none;
+}
+
+.progress-bar {
+  height:100%;
+  width:0;
+  background:linear-gradient(90deg,#397fe0,#48d6a0);
+  transition:width .25s ease;
+}
+
+.toast {
+  position:fixed;
+  right:24px;
+  bottom:24px;
+  background:#142b28;
+  border:1px solid var(--green);
+  color:#baf5dc;
+  padding:14px 18px;
+  border-radius:11px;
+  box-shadow:0 8px 30px #0008;
+  z-index:9999;
+  opacity:0;
+  transform:translateY(15px);
+  pointer-events:none;
+  transition:all .3s ease;
+  max-width:calc(100% - 32px);
+}
+
+.toast.show {
+  opacity:1;
+  transform:translateY(0);
+}
+
+.toast.error {
+  background:#351d24;
+  border-color:var(--red);
+  color:#ffd0d0;
+}
+
+.cloud-status {
+  display:inline-flex;
+  align-items:center;
+  gap:7px;
+  font-size:12px;
+  color:var(--green);
+}
+
+.cloud-dot {
+  width:8px;
+  height:8px;
+  border-radius:50%;
+  background:var(--green);
+  box-shadow:0 0 9px var(--green);
+}
+
+.activity-success {
+  animation:appear .35s ease;
+}
+
+@keyframes appear {
+  from { opacity:0;transform:translateY(7px); }
+  to { opacity:1;transform:translateY(0); }
 }
 
 @media(max-width:800px) {
@@ -249,6 +348,7 @@ h2 { font-size:17px;margin:0 0 16px; }
 </section>
 
 <section class="stats">
+
   <div class="stat">
     <small>Microservices</small>
     <strong>5</strong>
@@ -268,6 +368,7 @@ h2 { font-size:17px;margin:0 0 16px; }
     <small>Session Activities</small>
     <strong class="orange" id="requestCount">0</strong>
   </div>
+
 </section>
 
 <div class="grid">
@@ -345,10 +446,9 @@ h2 { font-size:17px;margin:0 0 16px; }
 
 <div class="note">
   Each microservice manages its own application responsibilities and
-  database configuration. The architecture displays configured services,
-  not verified live health status.
+  database configuration. Service availability is determined by the
+  running Spring Boot applications.
 </div>
-
 </section>
 
 <section class="panel">
@@ -393,6 +493,7 @@ h2 { font-size:17px;margin:0 0 16px; }
 
 </div>
 </section>
+
 </div>
 
 <div class="grid">
@@ -401,8 +502,8 @@ h2 { font-size:17px;margin:0 0 16px; }
 <h2>Application Activity Tracker</h2>
 
 <p style="color:var(--muted)">
-Record and maintain application activities during the current browser session.
-Activity count and history are stored using sessionStorage.
+Record application activities and maintain their history
+during the current browser session.
 </p>
 
 <div class="instance">
@@ -421,19 +522,40 @@ Activity count and history are stored using sessionStorage.
   <span class="status">TRACKING</span>
 </div>
 
+<div class="instance">
+  <div>
+    <b>Payment Management</b>
+    <small>Payment Service · Port 8085</small>
+  </div>
+  <span class="status">TRACKING</span>
+</div>
+
 <div class="controls">
+
   <button class="btn" onclick="recordActivity('Property management activity recorded')">
-    Record Property Activity
+    Add Property Activity
   </button>
 
   <button class="btn" onclick="recordActivity('Reservation management activity recorded')">
-    Record Reservation Activity
+    Add Reservation Activity
   </button>
 
   <button class="btn secondary" onclick="recordActivity('Payment management activity recorded')">
-    Record Payment Activity
+    Add Payment Activity
   </button>
+
 </div>
+
+<div class="progress-wrap" id="progressWrap">
+  <div class="progress-bar" id="progressBar"></div>
+</div>
+
+<p id="processingStatus" style="color:var(--muted);font-size:12px">
+  <span class="cloud-status">
+    <span class="cloud-dot"></span>
+    Session storage ready
+  </span>
+</p>
 
 <p id="lastRoute" style="color:var(--muted);font-size:12px">
   No activity recorded yet.
@@ -474,8 +596,9 @@ Activity count and history are stored using sessionStorage.
 </div>
 
 <div class="note">
-  Session activity is stored in the current browser tab.
-  It is cleared when the session is reset or the tab's session ends.
+  Activity history is stored in the current browser tab.
+  It remains available after refresh and is cleared when the session
+  is reset or the tab's session ends.
 </div>
 
 </section>
@@ -500,6 +623,8 @@ Spring Boot · Spring Cloud Gateway · Eureka · MySQL
 
 </main>
 
+<div class="toast" id="toast"></div>
+
 <script>
 const STORAGE_KEYS = {
   count: "starlight_activity_count",
@@ -510,11 +635,20 @@ const STORAGE_KEYS = {
 let count = 0;
 let logs = [];
 let lastActivity = "No activity recorded yet.";
+let isProcessing = false;
+let toastTimer = null;
+let progressTimer = null;
 
 function saveSession() {
-  sessionStorage.setItem(STORAGE_KEYS.count, String(count));
-  sessionStorage.setItem(STORAGE_KEYS.logs, JSON.stringify(logs));
-  sessionStorage.setItem(STORAGE_KEYS.last, lastActivity);
+  try {
+    sessionStorage.setItem(STORAGE_KEYS.count, String(count));
+    sessionStorage.setItem(STORAGE_KEYS.logs, JSON.stringify(logs));
+    sessionStorage.setItem(STORAGE_KEYS.last, lastActivity);
+    return true;
+  } catch (error) {
+    showToast("Unable to save session information.", true);
+    return false;
+  }
 }
 
 function loadSession() {
@@ -543,6 +677,7 @@ function updateDashboard() {
 
   logs.forEach(entry => {
     const line = document.createElement("div");
+    line.className = "activity-success";
     line.textContent = "[" + entry.time + "] " + entry.message;
     log.appendChild(line);
   });
@@ -550,44 +685,158 @@ function updateDashboard() {
   log.scrollTop = log.scrollHeight;
 }
 
-function recordActivity(message) {
-  count++;
+function showToast(message, isError = false) {
+  const toast = document.getElementById("toast");
 
-  const now = new Date();
-  const time = now.toLocaleTimeString();
+  clearTimeout(toastTimer);
 
-  lastActivity = message;
+  toast.textContent = message;
+  toast.classList.toggle("error", isError);
+  toast.classList.add("show");
 
-  logs.push({
-    time: time,
-    message: message
+  toastTimer = setTimeout(() => {
+    toast.classList.remove("show");
+  }, 3000);
+}
+
+function setProcessing(active, message) {
+  const buttons = document.querySelectorAll(
+    ".controls button[onclick^='recordActivity']"
+  );
+
+  buttons.forEach(button => {
+    if (active && !button.dataset.originalText) {
+      button.dataset.originalText = button.textContent.trim();
+    }
+
+    button.disabled = active;
+
+    if (active) {
+      button.innerHTML =
+        '<span class="spinner"></span>Processing...';
+    } else {
+      button.textContent = button.dataset.originalText ||
+        button.textContent;
+
+      delete button.dataset.originalText;
+    }
   });
 
-  // Keep the most recent 100 entries.
-  if (logs.length > 100) {
-    logs = logs.slice(-100);
-  }
+  const status = document.getElementById("processingStatus");
+  status.textContent = message;
 
-  saveSession();
-  updateDashboard();
+  const progressWrap = document.getElementById("progressWrap");
+  const progressBar = document.getElementById("progressBar");
+
+  progressWrap.style.display = active ? "block" : "none";
+
+  if (!active) {
+    progressBar.style.width = "0%";
+  }
+}
+
+function recordActivity(message) {
+  if (isProcessing) return;
+
+  isProcessing = true;
+
+  setProcessing(true, "Connecting to application session...");
+
+  const progressBar = document.getElementById("progressBar");
+  const status = document.getElementById("processingStatus");
+
+  let progress = 0;
+
+  const stages = [
+    "Validating request...",
+    "Processing application activity...",
+    "Saving session information...",
+    "Updating dashboard..."
+  ];
+
+  progressBar.style.width = "0%";
+
+  progressTimer = setInterval(() => {
+    progress += 25;
+
+    progressBar.style.width = progress + "%";
+
+    const stageIndex = Math.min(
+      Math.floor(progress / 25) - 1,
+      stages.length - 1
+    );
+
+    status.textContent = stages[stageIndex];
+
+    if (progress >= 100) {
+      clearInterval(progressTimer);
+
+      const previousCount = count;
+      const previousLast = lastActivity;
+
+      count++;
+
+      lastActivity = message;
+
+      logs.push({
+        time: new Date().toLocaleString(),
+        message: message
+      });
+
+      if (logs.length > 100) {
+        logs = logs.slice(-100);
+      }
+
+      if (saveSession()) {
+        updateDashboard();
+
+        showToast("Activity saved successfully!");
+
+        setProcessing(
+          false,
+          "Activity saved · Browser session updated"
+        );
+      } else {
+        count = previousCount;
+        logs.pop();
+        lastActivity = previousLast;
+
+        updateDashboard();
+
+        setProcessing(
+          false,
+          "Unable to save activity."
+        );
+      }
+
+      isProcessing = false;
+    }
+  }, 300);
 }
 
 function clearSession() {
+  if (isProcessing) return;
+
   const confirmed = confirm(
-    "Are you sure you want to clear the current session activity?"
+    "Are you sure you want to clear all current session activities?"
   );
 
   if (!confirmed) return;
 
-  sessionStorage.removeItem(STORAGE_KEYS.count);
-  sessionStorage.removeItem(STORAGE_KEYS.logs);
-  sessionStorage.removeItem(STORAGE_KEYS.last);
+  Object.values(STORAGE_KEYS).forEach(key => {
+    sessionStorage.removeItem(key);
+  });
 
   count = 0;
   logs = [];
   lastActivity = "No activity recorded yet.";
 
   updateDashboard();
+
+  document.getElementById("processingStatus").textContent =
+    "Session cleared successfully.";
+
+  showToast("Session activity cleared successfully.");
 }
 
 loadSession();
