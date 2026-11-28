@@ -29,7 +29,11 @@ body {
   font:15px/1.5 Segoe UI,Arial,sans-serif;
 }
 
-.wrap { max-width:1180px;margin:auto;padding:30px 22px 55px; }
+.wrap {
+  max-width:1180px;
+  margin:auto;
+  padding:30px 22px 55px;
+}
 
 .top {
   display:flex;
@@ -39,16 +43,31 @@ body {
   margin-bottom:28px;
 }
 
-.brand { display:flex;gap:13px;align-items:center; }
-
-.logo {
-  width:43px;height:43px;border-radius:13px;
-  background:linear-gradient(135deg,#6daeff,#9b80ff);
-  display:grid;place-items:center;
-  font-weight:900;color:#091326;font-size:21px;
+.brand {
+  display:flex;
+  gap:13px;
+  align-items:center;
 }
 
-.eyebrow { color:var(--blue);font-size:11px;font-weight:800;letter-spacing:2px; }
+.logo {
+  width:43px;
+  height:43px;
+  border-radius:13px;
+  background:linear-gradient(135deg,#6daeff,#9b80ff);
+  display:grid;
+  place-items:center;
+  font-weight:900;
+  color:#091326;
+  font-size:21px;
+}
+
+.eyebrow {
+  color:var(--blue);
+  font-size:11px;
+  font-weight:800;
+  letter-spacing:2px;
+}
+
 h1 { font-size:21px;margin:0; }
 h2 { font-size:17px;margin:0 0 16px; }
 
@@ -86,7 +105,12 @@ h2 { font-size:17px;margin:0 0 16px; }
 }
 
 .stat small { color:var(--muted); }
-.stat strong { display:block;font-size:25px;margin-top:5px; }
+
+.stat strong {
+  display:block;
+  font-size:25px;
+  margin-top:5px;
+}
 
 .green { color:var(--green); }
 .blue { color:var(--blue); }
@@ -133,10 +157,28 @@ h2 { font-size:17px;margin:0 0 16px; }
   border-radius:10px;
   padding:12px 8px;
   text-align:center;
+  text-decoration:none;
+  color:var(--text);
+  display:block;
+  transition:transform .2s ease,border-color .2s ease;
+  cursor:pointer;
 }
 
-.service b { font-size:12px;display:block; }
-.service small { font-size:11px;color:var(--muted); }
+.service:hover {
+  transform:translateY(-4px);
+  border-color:var(--blue);
+  background:#192944;
+}
+
+.service b {
+  font-size:12px;
+  display:block;
+}
+
+.service small {
+  font-size:11px;
+  color:var(--muted);
+}
 
 .pill {
   display:inline-block;
@@ -166,7 +208,11 @@ h2 { font-size:17px;margin:0 0 16px; }
   color:var(--muted);
 }
 
-.status { font-size:11px;color:var(--green);font-weight:800; }
+.status {
+  font-size:11px;
+  color:var(--green);
+  font-weight:800;
+}
 
 .controls {
   display:flex;
@@ -195,7 +241,10 @@ h2 { font-size:17px;margin:0 0 16px; }
   cursor:not-allowed;
 }
 
-.btn.secondary { background:#263653;color:#dbe8ff; }
+.btn.secondary {
+  background:#263653;
+  color:#dbe8ff;
+}
 
 .log {
   background:#080e1b;
@@ -286,22 +335,6 @@ h2 { font-size:17px;margin:0 0 16px; }
   color:#ffd0d0;
 }
 
-.cloud-status {
-  display:inline-flex;
-  align-items:center;
-  gap:7px;
-  font-size:12px;
-  color:var(--green);
-}
-
-.cloud-dot {
-  width:8px;
-  height:8px;
-  border-radius:50%;
-  background:var(--green);
-  box-shadow:0 0 9px var(--green);
-}
-
 .activity-success {
   animation:appear .35s ease;
 }
@@ -317,13 +350,18 @@ h2 { font-size:17px;margin:0 0 16px; }
 }
 
 @media(max-width:480px) {
-  .top { align-items:flex-start;flex-direction:column; }
+  .top {
+    align-items:flex-start;
+    flex-direction:column;
+  }
+
   .services { grid-template-columns:repeat(2,1fr); }
 }
 </style>
 </head>
 
 <body>
+
 <main class="wrap">
 
 <header class="top">
@@ -334,6 +372,7 @@ h2 { font-size:17px;margin:0 0 16px; }
       <h1>STARLIGHT · Room Booking</h1>
     </div>
   </div>
+
   <span class="tag">HOSPITALITY MANAGEMENT SYSTEM</span>
 </header>
 
@@ -365,7 +404,7 @@ h2 { font-size:17px;margin:0 0 16px; }
   </div>
 
   <div class="stat">
-    <small>Session Activities</small>
+    <small>Total Activities</small>
     <strong class="orange" id="requestCount">0</strong>
   </div>
 
@@ -385,53 +424,53 @@ h2 { font-size:17px;margin:0 0 16px; }
 
   <div class="arrow">↓</div>
 
-  <div class="node">
-    <b>API Gateway</b>
+  <a class="node service" href="http://localhost:8090" target="_blank">
+    <b>API Gateway ↗</b>
     <small>Request Routing · Port 8090</small>
-    <span class="pill">GATEWAY</span>
-  </div>
+    <span class="pill">OPEN GATEWAY</span>
+  </a>
 
   <div class="arrow">↓</div>
 
-  <div class="node">
-    <b>Eureka Discovery Server</b>
+  <a class="node service" href="http://localhost:8761" target="_blank">
+    <b>Eureka Discovery Server ↗</b>
     <small>Service Registration · Port 8761</small>
-    <span class="pill">SERVICE DISCOVERY</span>
-  </div>
+    <span class="pill">OPEN DISCOVERY DASHBOARD</span>
+  </a>
 
   <div class="arrow">↓</div>
 
   <div class="services">
 
-    <div class="service">
-      <b>User Service</b>
+    <a class="service" href="http://localhost:8083/api/users" target="_blank">
+      <b>User Service ↗</b>
       <small>Port 8083</small>
-      <span class="pill">USERS</span>
-    </div>
+      <span class="pill">OPEN SERVICE</span>
+    </a>
 
-    <div class="service">
-      <b>Property Service</b>
+    <a class="service" href="http://localhost:8082/api/properties" target="_blank">
+      <b>Property Service ↗</b>
       <small>Port 8082</small>
-      <span class="pill">PROPERTIES</span>
-    </div>
+      <span class="pill">OPEN SERVICE</span>
+    </a>
 
-    <div class="service">
-      <b>Reservation Service</b>
+    <a class="service" href="http://localhost:8084/api/reservations" target="_blank">
+      <b>Reservation Service ↗</b>
       <small>Port 8084</small>
-      <span class="pill">BOOKINGS</span>
-    </div>
+      <span class="pill">OPEN SERVICE</span>
+    </a>
 
-    <div class="service">
-      <b>Payment Service</b>
+    <a class="service" href="http://localhost:8085" target="_blank">
+      <b>Payment Service ↗</b>
       <small>Port 8085</small>
-      <span class="pill">PAYMENTS</span>
-    </div>
+      <span class="pill">OPEN SERVICE</span>
+    </a>
 
-    <div class="service">
-      <b>Notification Service</b>
+    <a class="service" href="http://localhost:8086" target="_blank">
+      <b>Notification Service ↗</b>
       <small>Port 8086</small>
-      <span class="pill">ALERTS</span>
-    </div>
+      <span class="pill">OPEN SERVICE</span>
+    </a>
 
   </div>
 
@@ -445,9 +484,8 @@ h2 { font-size:17px;margin:0 0 16px; }
 </div>
 
 <div class="note">
-  Each microservice manages its own application responsibilities and
-  database configuration. Service availability is determined by the
-  running Spring Boot applications.
+  Select any service to open its corresponding application endpoint.
+  Service availability depends on whether the Spring Boot application is running.
 </div>
 </section>
 
@@ -457,38 +495,59 @@ h2 { font-size:17px;margin:0 0 16px; }
 <div class="rows">
 
   <div class="rowitem">
-    <div><b>Discovery Server</b><small>Registry · :8761</small></div>
-    <span class="status">EUREKA</span>
+    <div>
+      <b>Discovery Server</b>
+      <small>Registry · :8761</small>
+    </div>
+    <a class="status" href="http://localhost:8761" target="_blank">OPEN ↗</a>
   </div>
 
   <div class="rowitem">
-    <div><b>API Gateway</b><small>Gateway · :8090</small></div>
-    <span class="status">GATEWAY</span>
+    <div>
+      <b>API Gateway</b>
+      <small>Gateway · :8090</small>
+    </div>
+    <a class="status" href="http://localhost:8090" target="_blank">OPEN ↗</a>
   </div>
 
   <div class="rowitem">
-    <div><b>User Service</b><small>Users · :8083</small></div>
-    <span class="status">SERVICE</span>
+    <div>
+      <b>User Service</b>
+      <small>Users · :8083</small>
+    </div>
+    <a class="status" href="http://localhost:8083/api/users" target="_blank">OPEN ↗</a>
   </div>
 
   <div class="rowitem">
-    <div><b>Property Service</b><small>Properties · :8082</small></div>
-    <span class="status">SERVICE</span>
+    <div>
+      <b>Property Service</b>
+      <small>Properties · :8082</small>
+    </div>
+    <a class="status" href="http://localhost:8082/api/properties" target="_blank">OPEN ↗</a>
   </div>
 
   <div class="rowitem">
-    <div><b>Reservation Service</b><small>Reservations · :8084</small></div>
-    <span class="status">SERVICE</span>
+    <div>
+      <b>Reservation Service</b>
+      <small>Reservations · :8084</small>
+    </div>
+    <a class="status" href="http://localhost:8084/api/reservations" target="_blank">OPEN ↗</a>
   </div>
 
   <div class="rowitem">
-    <div><b>Payment Service</b><small>Payments · :8085</small></div>
-    <span class="status">SERVICE</span>
+    <div>
+      <b>Payment Service</b>
+      <small>Payments · :8085</small>
+    </div>
+    <a class="status" href="http://localhost:8085" target="_blank">OPEN ↗</a>
   </div>
 
   <div class="rowitem">
-    <div><b>Notification Service</b><small>Notifications · :8086</small></div>
-    <span class="status">SERVICE</span>
+    <div>
+      <b>Notification Service</b>
+      <small>Notifications · :8086</small>
+    </div>
+    <a class="status" href="http://localhost:8086" target="_blank">OPEN ↗</a>
   </div>
 
 </div>
@@ -502,8 +561,7 @@ h2 { font-size:17px;margin:0 0 16px; }
 <h2>Application Activity Tracker</h2>
 
 <p style="color:var(--muted)">
-Record application activities and maintain their history
-during the current browser session.
+Record and monitor activities across the application services.
 </p>
 
 <div class="instance">
@@ -511,7 +569,7 @@ during the current browser session.
     <b>Property Management</b>
     <small>Property Service · Port 8082</small>
   </div>
-  <span class="status">TRACKING</span>
+  <span class="status">READY</span>
 </div>
 
 <div class="instance">
@@ -519,7 +577,7 @@ during the current browser session.
     <b>Reservation Management</b>
     <small>Reservation Service · Port 8084</small>
   </div>
-  <span class="status">TRACKING</span>
+  <span class="status">READY</span>
 </div>
 
 <div class="instance">
@@ -527,7 +585,7 @@ during the current browser session.
     <b>Payment Management</b>
     <small>Payment Service · Port 8085</small>
   </div>
-  <span class="status">TRACKING</span>
+  <span class="status">READY</span>
 </div>
 
 <div class="controls">
@@ -551,10 +609,7 @@ during the current browser session.
 </div>
 
 <p id="processingStatus" style="color:var(--muted);font-size:12px">
-  <span class="cloud-status">
-    <span class="cloud-dot"></span>
-    Session storage ready
-  </span>
+  Application Ready
 </p>
 
 <p id="lastRoute" style="color:var(--muted);font-size:12px">
@@ -569,36 +624,42 @@ during the current browser session.
 <div class="rows">
 
   <div class="rowitem">
-    <div><b>Application Layer</b><small>Spring Boot microservices</small></div>
+    <div>
+      <b>Application Layer</b>
+      <small>Spring Boot microservices</small>
+    </div>
     <span class="blue">JAVA</span>
   </div>
 
   <div class="rowitem">
-    <div><b>Service Discovery</b><small>Eureka Server</small></div>
+    <div>
+      <b>Service Discovery</b>
+      <small>Eureka Server</small>
+    </div>
     <span class="blue">EUREKA</span>
   </div>
 
   <div class="rowitem">
-    <div><b>API Routing</b><small>Spring Cloud Gateway</small></div>
+    <div>
+      <b>API Routing</b>
+      <small>Spring Cloud Gateway</small>
+    </div>
     <span class="blue">GATEWAY</span>
   </div>
 
   <div class="rowitem">
-    <div><b>Database Layer</b><small>MySQL persistent storage</small></div>
+    <div>
+      <b>Database Layer</b>
+      <small>MySQL persistent storage</small>
+    </div>
     <span class="blue">MYSQL</span>
-  </div>
-
-  <div class="rowitem">
-    <div><b>Client State</b><small>Browser sessionStorage</small></div>
-    <span class="blue">SESSION</span>
   </div>
 
 </div>
 
 <div class="note">
-  Activity history is stored in the current browser tab.
-  It remains available after refresh and is cleared when the session
-  is reset or the tab's session ends.
+  Application activity monitoring and microservices overview.
+  Select any service to open its corresponding endpoint.
 </div>
 
 </section>
@@ -610,8 +671,8 @@ during the current browser session.
 <div class="log" id="log"></div>
 
 <div class="controls">
-  <button class="btn secondary" onclick="clearSession()">
-    Clear Session
+  <button class="btn secondary" onclick="clearActivities()">
+    Clear Activities
   </button>
 </div>
 </section>
@@ -626,47 +687,12 @@ Spring Boot · Spring Cloud Gateway · Eureka · MySQL
 <div class="toast" id="toast"></div>
 
 <script>
-const STORAGE_KEYS = {
-  count: "starlight_activity_count",
-  logs: "starlight_activity_logs",
-  last: "starlight_last_activity"
-};
-
 let count = 0;
 let logs = [];
 let lastActivity = "No activity recorded yet.";
 let isProcessing = false;
-let toastTimer = null;
 let progressTimer = null;
-
-function saveSession() {
-  try {
-    sessionStorage.setItem(STORAGE_KEYS.count, String(count));
-    sessionStorage.setItem(STORAGE_KEYS.logs, JSON.stringify(logs));
-    sessionStorage.setItem(STORAGE_KEYS.last, lastActivity);
-    return true;
-  } catch (error) {
-    showToast("Unable to save session information.", true);
-    return false;
-  }
-}
-
-function loadSession() {
-  count = Number(sessionStorage.getItem(STORAGE_KEYS.count)) || 0;
-
-  try {
-    logs = JSON.parse(sessionStorage.getItem(STORAGE_KEYS.logs)) || [];
-    if (!Array.isArray(logs)) logs = [];
-  } catch (error) {
-    logs = [];
-  }
-
-  lastActivity =
-    sessionStorage.getItem(STORAGE_KEYS.last) ||
-    "No activity recorded yet.";
-
-  updateDashboard();
-}
+let toastTimer = null;
 
 function updateDashboard() {
   document.getElementById("requestCount").textContent = count;
@@ -715,15 +741,14 @@ function setProcessing(active, message) {
       button.innerHTML =
         '<span class="spinner"></span>Processing...';
     } else {
-      button.textContent = button.dataset.originalText ||
-        button.textContent;
+      button.textContent =
+        button.dataset.originalText || button.textContent;
 
       delete button.dataset.originalText;
     }
   });
 
-  const status = document.getElementById("processingStatus");
-  status.textContent = message;
+  document.getElementById("processingStatus").textContent = message;
 
   const progressWrap = document.getElementById("progressWrap");
   const progressBar = document.getElementById("progressBar");
@@ -740,7 +765,7 @@ function recordActivity(message) {
 
   isProcessing = true;
 
-  setProcessing(true, "Connecting to application session...");
+  setProcessing(true, "Processing application activity...");
 
   const progressBar = document.getElementById("progressBar");
   const status = document.getElementById("processingStatus");
@@ -750,11 +775,9 @@ function recordActivity(message) {
   const stages = [
     "Validating request...",
     "Processing application activity...",
-    "Saving session information...",
-    "Updating dashboard..."
+    "Updating dashboard...",
+    "Completing operation..."
   ];
-
-  progressBar.style.width = "0%";
 
   progressTimer = setInterval(() => {
     progress += 25;
@@ -771,11 +794,7 @@ function recordActivity(message) {
     if (progress >= 100) {
       clearInterval(progressTimer);
 
-      const previousCount = count;
-      const previousLast = lastActivity;
-
       count++;
-
       lastActivity = message;
 
       logs.push({
@@ -787,45 +806,21 @@ function recordActivity(message) {
         logs = logs.slice(-100);
       }
 
-      if (saveSession()) {
-        updateDashboard();
+      updateDashboard();
 
-        showToast("Activity saved successfully!");
+      showToast("Activity completed successfully!");
 
-        setProcessing(
-          false,
-          "Activity saved · Browser session updated"
-        );
-      } else {
-        count = previousCount;
-        logs.pop();
-        lastActivity = previousLast;
-
-        updateDashboard();
-
-        setProcessing(
-          false,
-          "Unable to save activity."
-        );
-      }
+      setProcessing(false, "Operation completed successfully.");
 
       isProcessing = false;
     }
   }, 300);
 }
 
-function clearSession() {
+function clearActivities() {
   if (isProcessing) return;
 
-  const confirmed = confirm(
-    "Are you sure you want to clear all current session activities?"
-  );
-
-  if (!confirmed) return;
-
-  Object.values(STORAGE_KEYS).forEach(key => {
-    sessionStorage.removeItem(key);
-  });
+  if (!confirm("Clear all activity records?")) return;
 
   count = 0;
   logs = [];
@@ -834,12 +829,12 @@ function clearSession() {
   updateDashboard();
 
   document.getElementById("processingStatus").textContent =
-    "Session cleared successfully.";
+    "Activity records cleared.";
 
-  showToast("Session activity cleared successfully.");
+  showToast("Activity records cleared successfully.");
 }
 
-loadSession();
+updateDashboard();
 </script>
 
 </body>
